@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Borjalimax - Hub</title>
+    <style>
+        body { margin: 0; font-family: 'Segoe UI', sans-serif; background-color: #121212; color: white; display: flex; height: 100vh; overflow: hidden; }
+        
+        /* SIDEBAR */
+        #sidebar { width: 240px; background: #1a1a1a; display: flex; flex-direction: column; padding: 20px; border-right: 1px solid #333; }
+        .logo { font-size: 24px; font-weight: 900; color: #00d2ff; margin-bottom: 20px; cursor: pointer; }
+        .menu-btn { padding: 12px; color: #aaa; cursor: pointer; border-radius: 8px; margin-bottom: 5px; display:flex; gap:10px; align-items:center; transition:0.2s; }
+        .menu-btn:hover, .menu-btn.active { background: #333; color: white; }
+
+        /* CENTRE */
+        #main { flex: 1; padding: 30px; overflow-y: auto; position: relative; }
+        
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        .money-badge { background: #ffd700; color: black; padding: 8px 20px; border-radius: 30px; font-weight: bold; font-size: 18px; box-shadow: 0 0 10px rgba(255, 215, 0, 0.5); }
+
+        /* GRILLE JEUX */
+        .section-title { font-size: 24px; margin-bottom: 20px; font-weight: bold; border-bottom: 1px solid #333; padding-bottom: 10px; }
+        .games-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+        .game-card { background: #222; border-radius: 10px; overflow: hidden; cursor: pointer; transition: 0.2s; position: relative; }
+        .game-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,210,255,0.2); }
+        .thumb { height: 130px; background: #444; position: relative; }
+        .g-info { padding: 15px; }
+        .tag-new { position: absolute; top: 10px; right: 10px; background: #ff0055; color: white; font-weight: bold; font-size: 10px; padding: 2px 6px; border-radius: 4px; animation: pulse 1s infinite; }
+        @keyframes pulse { 0% {transform:scale(1);} 50% {transform:scale(1.1);} 100% {transform:scale(1);} }
+
+        /* BOUTIQUE SKINS */
+        #shop-area { display: none; } /* Caché par défaut */
+        .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 20px; }
+        .skin-card { background: #2a2a2a; border-radius: 10px; padding: 20px; text-align: center; border: 1px solid #444; position: relative; }
+        .skin-preview { width: 60px; height: 100px; margin: 0 auto 10px auto; border-radius: 5px; }
+        .skin-name { font-weight: bold; font-size: 16px; margin-bottom: 5px; }
+        .skin-price { color: #ffd700; font-size: 14px; margin-bottom: 10px; }
+        
+        .btn-buy { background: #28a745; color: white; border: none; padding: 8px 20px; border-radius: 5px; cursor: pointer; width: 100%; font-weight: bold; }
+        .btn-equip { background: #00d2ff; color: black; border: none; padding: 8px 20px; border-radius: 5px; cursor: pointer; width: 100%; font-weight: bold; }
+        .btn-equipped { background: #555; color: #aaa; border: none; padding: 8px 20px; border-radius: 5px; width: 100%; font-weight: bold; cursor: default; }
+
+    </style>
+</head>
+<body>
+
+    <div id="sidebar">
+        <div class="logo">BORJALIMAX</div>
+        <div class="menu-btn active" onclick="showSection('games')">🎮 Jeux</div>
+        <div class="menu-btn" onclick="showSection('shop')">👕 Boutique Skins</div>
+        <div class="menu-btn">👤 Profil</div>
+        <div class="menu-btn" onclick="location.href='studio.html'">🛠️ Studio</div>
+        <div style="flex:1"></div>
+        <div class="menu-btn" onclick="logout()" style="color:#ff5555">🚪 Déconnexion</div>
+    </div>
+
+    <div id="main">
+        <div class="header">
+            <div>
+                <h1 style="margin:0;">Bonjour, <span id="username" style="color:#00d2ff">...</span></h1>
+                <small id="role-display" style="color:#888;">Joueur</small>
+            </div>
+            <div class="money-badge">💰 <span id="money-display">0</span></div>
+        </div>
+
+        <div id="games-area">
+            <div class="section-title">À la Une</div>
+            <div class="games-grid">
+                
+                <div class="game-card" onclick="location.href='brainrot.html'">
+                    <div class="thumb" style="background:linear-gradient(135deg, #ff00cc, #333399);">
+                        <div class="tag-new">NOUVEAU</div>
+                        <div style="position:absolute; bottom:5px; left:5px; font-size:30px;">🐱</div>
+                    </div>
+                    <div class="g-info">
+                        <div style="font-weight:bold;">[🐱] VOLE UN BRAINROT</div>
+                        <div style="font-size:12px; color:#aaa;">Simulation de vol</div>
+                    </div>
+                </div>
+
+                <div class="game-card" onclick="location.href='rivals.html'"><div class="thumb" style="background:#a00"></div><div class="g-info"><b>RIVALS</b><br><small>1v1 Shooter</small></div></div>
+                <div class="game-card" onclick="location.href='fps.html'"><div class="thumb" style="background:#05a"></div><div class="g-info"><b>FPS PRO</b><br><small>Team Deathmatch</small></div></div>
+                <div class="game-card" onclick="location.href='obby.html'"><div class="thumb" style="background:#ea0"></div><div class="g-info"><b>HOBBY</b><br><small>Parkour</small></div></div>
+                <div class="game-card" onclick="location.href='browser.html'"><div class="thumb" style="background:#555"></div><div class="g-info"><b>WEB</b><br><small>Navigateur</small></div></div>
+            </div>
+        </div>
+
+        <div id="shop-area">
+            <div class="section-title">Boutique de Skins</div>
+            <p>Achète un skin et équipe-le pour jouer avec dans les jeux !</p>
+            <div class="shop-grid" id="shop-list">
+                </div>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. CONFIGURATION ---
+        const user = localStorage.getItem('borja_current_user');
+        if(!user) window.location.href = 'login.html';
+
+        // --- 2. ADMIN & ARGENT ---
+        let money = parseInt(localStorage.getItem('user_money_' + user) || "100");
+        let role = localStorage.getItem('borja_role');
+
+        if(user.toLowerCase() === 'borjalimax' || role === 'ADMIN') {
+            money = 999999999; // INFINI
+            document.getElementById('role-display').innerText = "👑 CRÉATEUR / ADMIN";
+            document.getElementById('username').style.color = "#FFD700";
+        }
+
+        document.getElementById('username').innerText = user;
+        updateMoneyUI();
+
+        // --- 3. SYSTÈME DE SKINS ---
+        const skinsDB = [
+            { id: 'default', name: 'Noob (Défaut)', price: 0, color: '#00ff00' },
+            { id: 'red', name: 'Red Soldier', price: 500, color: '#ff0000' },
+            { id: 'blue', name: 'Blue Leader', price: 500, color: '#0000ff' },
+            { id: 'gold', name: 'Golden Borja', price: 50000, color: '#FFD700' },
+            { id: 'ninja', name: 'Ninja Noir', price: 2000, color: '#111111' },
+            { id: 'brainrot', name: 'Skibidi Purple', price: 1500, color: '#800080' }
+        ];
+
+        // Charger mes skins possédés
+        let mySkins = JSON.parse(localStorage.getItem('skins_owned_' + user) || "['default']");
+        let currentSkin = localStorage.getItem('current_skin_' + user) || 'default';
+
+        function renderShop() {
+            const list = document.getElementById('shop-list');
+            list.innerHTML = "";
+
+            skinsDB.forEach(skin => {
+                const isOwned = mySkins.includes(skin.id);
+                const isEquipped = currentSkin === skin.id;
+                
+                let btnHtml = "";
+                if (isEquipped) {
+                    btnHtml = `<button class="btn-equipped">ÉQUIPÉ</button>`;
+                } else if (isOwned) {
+                    btnHtml = `<button class="btn-equip" onclick="equip('${skin.id}')">ÉQUIPER</button>`;
+                } else {
+                    btnHtml = `<button class="btn-buy" onclick="buy('${skin.id}', ${skin.price})">ACHETER ($${skin.price})</button>`;
+                }
+
+                list.innerHTML += `
+                    <div class="skin-card">
+                        <div class="skin-preview" style="background:${skin.color}; box-shadow: 0 0 10px ${skin.color}"></div>
+                        <div class="skin-name">${skin.name}</div>
+                        ${!isOwned ? `<div class="skin-price">Prix: ${skin.price}</div>` : '<div style="color:#0f0; margin-bottom:10px; font-size:12px;">Possédé</div>'}
+                        ${btnHtml}
+                    </div>
+                `;
+            });
+        }
+
+        function buy(id, price) {
+            if(money >= price) {
+                if(money < 999999999) money -= price; // Ne pas baisser si infini
+                updateMoneyUI();
+                
+                mySkins.push(id);
+                saveData();
+                renderShop();
+                alert("Skin acheté !");
+            } else {
+                alert("Pas assez d'argent ! Joue aux jeux pour en gagner.");
+            }
+        }
+
+        function equip(id) {
+            currentSkin = id;
+            localStorage.setItem('current_skin_' + user, id);
+            localStorage.setItem('current_skin_color_' + user, skinsDB.find(s=>s.id===id).color); // Sauve la couleur pour le jeu
+            renderShop();
+        }
+
+        function updateMoneyUI() {
+            document.getElementById('money-display').innerText = money.toLocaleString();
+            saveData();
+        }
+
+        function saveData() {
+            localStorage.setItem('user_money_' + user, money);
+            localStorage.setItem('skins_owned_' + user, JSON.stringify(mySkins));
+        }
+
+        // --- NAVIGATION ---
+        function showSection(id) {
+            document.getElementById('games-area').style.display = 'none';
+            document.getElementById('shop-area').style.display = 'none';
+            
+            if(id === 'games') document.getElementById('games-area').style.display = 'block';
+            if(id === 'shop') {
+                document.getElementById('shop-area').style.display = 'block';
+                renderShop();
+            }
+        }
+
+        function logout() { localStorage.removeItem('borja_session'); window.location.href = 'login.html'; }
+
+        // Init
+        renderShop();
+
+    </script>
+</body>
+</html>

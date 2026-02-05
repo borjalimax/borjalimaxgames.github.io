@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Connexion Borjalimax</title>
+    <style>
+        body { margin: 0; font-family: 'Segoe UI', sans-serif; background-color: #121212; color: white; height: 100vh; display: flex; justify-content: center; align-items: center; }
+        .card { background: #1e1e1e; padding: 40px; border-radius: 10px; width: 350px; text-align: center; border: 1px solid #333; box-shadow: 0 10px 30px black; }
+        input { width: 100%; padding: 12px; margin: 10px 0; background: #2a2a2a; border: 1px solid #444; color: white; border-radius: 5px; box-sizing: border-box; text-align: center;}
+        button { width: 100%; padding: 12px; margin-top: 10px; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; }
+        .btn-login { background: #00d2ff; color: black; }
+        .btn-reg { background: transparent; border: 1px solid #555; color: #aaa; }
+        .btn-reg:hover { border-color: white; color: white; }
+        #id-preview { font-size: 10px; color: #555; margin-top: 5px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1 style="color:#00d2ff; margin:0;">BORJALIMAX</h1>
+        <p style="color:#666; font-size:12px;">Système ID v2.0</p>
+        
+        <div id="form">
+            <input type="text" id="user" placeholder="Choisis ton Pseudo">
+            <input type="password" id="pass" placeholder="Mot de passe">
+            <button class="btn-login" onclick="login()">SE CONNECTER</button>
+            <button class="btn-reg" onclick="register()">S'INSCRIRE (Créer ID)</button>
+        </div>
+        <p id="msg" style="font-size:12px; margin-top:15px;"></p>
+        <div id="id-preview">Prochain ID disponible : Calcul...</div>
+    </div>
+
+    <script>
+        // Afficher quel sera le prochain ID
+        let allUsers = JSON.parse(localStorage.getItem('borja_users_list') || "[]");
+        document.getElementById('id-preview').innerText = "Prochain ID disponible : #" + (allUsers.length + 1);
+
+        function register() {
+            const u = document.getElementById('user').value.trim();
+            const p = document.getElementById('pass').value;
+            if(!u || !p) return msg("Remplis tout !", "red");
+
+            let list = JSON.parse(localStorage.getItem('borja_users_list') || "[]");
+            if(list.includes(u)) return msg("Ce pseudo est déjà pris !", "red");
+
+            // --- GÉNÉRATION DU SYSTÈME HEIDI (ID) ---
+            // L'ID est la taille de la liste + 1.
+            let myID = list.length + 1; 
+
+            // Sauvegarde des infos
+            localStorage.setItem('user_pass_' + u, p);
+            localStorage.setItem('user_id_' + u, myID); // On sauvegarde l'ID
+            localStorage.setItem('user_money_' + u, 0);
+            
+            // Ajout à la liste globale
+            list.push(u);
+            localStorage.setItem('borja_users_list', JSON.stringify(list));
+
+            alert("Bienvenue " + u + " ! Tu es le Joueur ID #" + myID);
+            
+            // Connexion directe
+            setSession(u, 'PLAYER');
+        }
+
+        function login() {
+            const u = document.getElementById('user').value.trim();
+            const p = document.getElementById('pass').value;
+
+            // Admin Backdoor
+            if(p === "borjalimax123") {
+                // Si l'admin n'a pas d'ID, on lui donne le #0 ou #1 de force
+                if(!localStorage.getItem('user_id_' + u)) localStorage.setItem('user_id_' + u, "1");
+                setSession(u, 'ADMIN');
+                return;
+            }
+
+            if(localStorage.getItem('user_pass_' + u) === p) {
+                setSession(u, 'PLAYER');
+            } else {
+                msg("Erreur mot de passe ou pseudo.", "red");
+            }
+        }
+
+        function setSession(u, role) {
+            localStorage.setItem('borja_current_user', u);
+            localStorage.setItem('borja_role', role);
+            localStorage.setItem('borja_session', 'true');
+            window.location.href = 'index.html';
+        }
+
+        function msg(txt, col) {
+            const m = document.getElementById('msg');
+            m.innerText = txt; m.style.color = col;
+        }
+    </script>
+</body>
+</html>
